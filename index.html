@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AINSA Recubrimientos - Calculadora Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ff6b35;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header-subtitle {
+            font-size: 0.95em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .header-info {
+            font-size: 0.85em;
+            opacity: 0.8;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .system-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .system-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .system-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .system-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .system-card.active {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            border-color: #ff6b35;
+        }
+
+        .system-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .system-card.active h2 {
+            color: #ffffff;
+        }
+
+        .system-card p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .system-card .unit {
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+
+        .system-card.active .unit {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .form-section h3 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, #ff6b35 0%, #f73a1a 100%);
+            color: white;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-clear {
+            background-color: #cbd5e0;
+            color: #2d3748;
+        }
+
+        .btn-clear:hover {
+            background-color: #a0aec0;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+
+        .btn-download:hover {
+            box-shadow: 0 6px 15px rgba(26, 26, 46, 0.3);
+        }
+
+        .results-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-title {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 5px;
+        }
+
+        .result-unit {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .components-table {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+        }
+
+        .components-table h4 {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .comp-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95em;
+        }
+
+        .comp-row:last-child {
+            border-bottom: none;
+        }
+
+        .comp-row.total {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ff6b35;
+        }
+
+        .layers-section {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .add-layer-btn {
+            background: #ff6b35;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .add-layer-btn:hover {
+            background: #f73a1a;
+            transform: translateY(-2px);
+        }
+
+        .layer-item {
+            background: white;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .layer-item input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .remove-layer {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .remove-layer:hover {
+            background: #f73a1a;
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 30px 20px;
+            margin-top: 40px;
+            text-align: center;
+            border-top: 4px solid #ff6b35;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .footer-section p {
+            font-size: 0.9em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: #ff6b35;
+            background-color: #fff5f0;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .radio-text {
+            flex: 1;
+        }
+
+        .radio-text strong {
+            display: block;
+            color: #2d3748;
+            margin-bottom: 3px;
+        }
+
+        .radio-text small {
+            color: #718096;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚙️ AINSA RECUBRIMIENTOS</h1>
+        <div class="header-subtitle">Calculadora Profesional de Rendimientos</div>
+        <div class="header-info">
+            <div>📍 Torreón, Coahuila</div>
+            <div>📱 +52 (871) 781-8893</div>
+            <div>🌐 ainsacoat.com</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Selector de Sistemas -->
+        <div class="system-selector">
+            <div class="system-card active" onclick="selectSystem('ucrete')">
+                <h2>🏗️ SIKA UCRETE</h2>
+                <p>Recubrimientos de Poliuretano Cementicio</p>
+                <p style="font-size: 0.85em;">MF • UD200 • Curva Sanitaria • Guarniciones • TC • Mortero</p>
+                <div class="unit">Medidas en MM</div>
+            </div>
+            <div class="system-card" onclick="selectSystem('epoxy')">
+                <h2>⚗️ EPÓXICAS</h2>
+                <p>Sistemas Epóxicos Especializados</p>
+                <p style="font-size: 0.85em;">Resina 331 • Resina 631 • Sikafloor • Multipropósito</p>
+                <div class="unit">Medidas en MILS</div>
+            </div>
+        </div>
+
+        <!-- SISTEMA 1: SIKA UCRETE -->
+        <div id="ucrete-system" class="main-content active">
+            <h2 style="color: #1a1a2e; margin-bottom: 30px; border-bottom: 3px solid #ff6b35; padding-bottom: 15px;">
+                🏗️ SISTEMA SIKA UCRETE - POLIURETANO CEMENTICIO
+            </h2>
+
+            <div class="form-grid">
+                <div class="form-section">
+                    <h3>📋 Selecciona Aplicación</h3>
+                    <div class="radio-group" id="ucreteApps"></div>
+                </div>
+
+                <div class="form-section" id="ucreteParams"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-calculate" onclick="calculateUcrete()">📊 Calcular Rendimiento</button>
+                <button class="btn-clear" onclick="clearUcrete()">🔄 Limpiar</button>
+                <button class="btn-download" onclick="downloadUcrete()">📥 Descargar Reporte</button>
+            </div>
+
+            <div id="ucrete-results" class="results-section"></div>
+        </div>
+
+        <!-- SISTEMA 2: EPÓXICAS -->
+        <div id="epoxy-system" class="main-content">
+            <h2 style="color: #1a1a2e; margin-bottom: 30px; border-bottom: 3px solid #ff6b35; padding-bottom: 15px;">
+                ⚗️ SISTEMA EPÓXICO - MÚLTIPLES CAPAS
+            </h2>
+
+            <div class="form-grid">
+                <div class="form-section">
+                    <h3>🔬 Selecciona Resina Epóxica</h3>
+                    <div class="radio-group" id="epoxyProducts"></div>
+                </div>
+
+                <div class="form-section">
+                    <h3>📐 Parámetros Generales</h3>
+                    <div class="form-group">
+                        <label>Área Total (m²)</label>
+                        <input type="number" id="epoxyArea" placeholder="Ej: 100" min="0" step="0.1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistema de Capas -->
+            <div class="layers-section">
+                <h3 style="color: #1a1a2e; margin-bottom: 15px;">🎯 Configurar Capas (MILS)</h3>
+                <button class="add-layer-btn" onclick="addLayer()">+ Agregar Capa</button>
+                <div id="layersContainer"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-calculate" onclick="calculateEpoxy()">📊 Calcular Sistema</button>
+                <button class="btn-clear" onclick="clearEpoxy()">🔄 Limpiar</button>
+                <button class="btn-download" onclick="downloadEpoxy()">📥 Descargar Reporte</button>
+            </div>
+
+            <div id="epoxy-results" class="results-section"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>📍 UBICACIÓN</h4>
+                <p>Av. 6 de Octubre #1531 Ote<br>Primero de Cobián Centro<br>27000 Torreón, Coah.</p>
+            </div>
+            <div class="footer-section">
+                <h4>📞 CONTACTO</h4>
+                <p>Teléfono: +52 (871) 781-8893<br>Email: servicio@ainsacoat.com<br>Web: www.ainsacoat.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>✨ ESPECIALIDAD</h4>
+                <p>Pisos Epóxicos • Impermeabilización • Poliuretano • Recubrimientos Industriales</p>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255, 107, 53, 0.3); padding-top: 20px; opacity: 0.8;">
+            <p>© 2026 AINSA Recubrimientos | Calculadora Profesional v2.0</p>
+        </div>
+    </div>
+
+    <script>
+        // DATOS DE PRODUCTOS - TODOS VERIFICADOS
+        const products = {
+            ucrete: {
+                mf: {
+                    name: 'MF - Poliuretano Cementicio',
+                    unit: 'm²',
+                    espesores: {
+                        '4': { min: 8, max: 10, label: '4 mm' },
+                        '5': { min: 10, max: 12.5, label: '5 mm' },
+                        '6': { min: 12, max: 14, label: '6 mm' }
+                    },
+                    pesoKit: 20.28,
+                    componentes: [
+                        { nombre: 'Part A (Resina)', peso: 2.52 },
+                        { nombre: 'Part B (Endurecedor)', peso: 2.86 },
+                        { nombre: 'Part C (Árido)', peso: 14.40 },
+                        { nombre: 'Part D (Pigmento)', peso: 0.50 }
+                    ]
+                },
+                ud200: {
+                    name: 'UD200 - Poliuretano Cementicio',
+                    unit: 'm²',
+                    espesores: {
+                        '6': { min: 13, max: 15, label: '6 mm' },
+                        '7': { min: 15.1, max: 17.5, label: '7 mm' },
+                        '8': { min: 17.6, max: 20, label: '8 mm' },
+                        '9': { min: 19, max: 22, label: '9 mm' },
+                        '10': { min: 23, max: 25, label: '10 mm' },
+                        '11': { min: 25, max: 27, label: '11 mm' },
+                        '12': { min: 24, max: 26, label: '12 mm' }
+                    },
+                    pesoKit: 30.53,
+                    componentes: [
+                        { nombre: 'Part A (Resina)', peso: 2.37 },
+                        { nombre: 'Part B (Endurecedor)', peso: 2.86 },
+                        { nombre: 'Part C (Árido)', peso: 24.80 },
+                        { nombre: 'Part D (Pigmento)', peso: 0.50 }
+                    ]
+                },
+                curvaSanitaria: {
+                    name: 'Curva Sanitaria',
+                    unit: 'metros lineales',
+                    rendimiento: 40,
+                    componentes: [
+                        { name: '1 Kit Resinas (MF o UD200)', kg: 20.28 },
+                        { name: '1 Saco RG', kg: 11.30 },
+                        { name: '2 Sacos Cuarzo', kg: 45.4 }
+                    ],
+                    total: 76.98
+                },
+                guarniciones: {
+                    name: 'Guarniciones',
+                    unit: 'm²',
+                    rendimiento: 12,
+                    componentes: [
+                        { name: '1 Kit Resinas (MF o UD200)', kg: 20.28 },
+                        { name: '3 Sacos RG', kg: 33.9 }
+                    ],
+                    total: 54.18
+                },
+                tc: {
+                    name: 'TC (Top Coat)',
+                    unit: 'm²',
+                    rendimiento: 10,
+                    espesor: '1mm',
+                    componentes: [
+                        { name: '1 Kit Resinas AB (Part A + B)', kg: 5.38 },
+                        { name: '2 Cargas TC', kg: 7.44 }
+                    ],
+                    total: 12.82
+                },
+                mortero: {
+                    name: 'Mortero',
+                    unit: 'm²',
+                    rendimiento: 2,
+                    espesor: '5mm',
+                    componentes: [
+                        { name: 'Resina 331', litros: 1.5 },
+                        { name: 'Catalizador 331', litros: 0.5 },
+                        { name: 'Arena 20/30', kg: 10 },
+                        { name: 'Arena 100/120', kg: 2 }
+                    ],
+                    total: 14
+                }
+            },
+            epoxy: {
+                resina331: { name: 'Resina Epóxica 331', relacion: '3:1' },
+                resina631: { name: 'Resina Novolac 631', relacion: '2:1' },
+                sikafloor151: { name: 'Sikafloor 151', relacion: '85:15' },
+                multipropósito: { name: 'Epóxico Multipropósito', relacion: '2:1' }
+            }
+        };
+
+        function selectSystem(system) {
+            document.querySelectorAll('.system-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.main-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.closest('.system-card').classList.add('active');
+            
+            if (system === 'ucrete') {
+                document.getElementById('ucrete-system').classList.add('active');
+                initUcreteApps();
+            } else {
+                document.getElementById('epoxy-system').classList.add('active');
+                initEpoxyProducts();
+                initLayers();
+            }
+        }
+
+        function initUcreteApps() {
+            const container = document.getElementById('ucreteApps');
+            container.innerHTML = '';
+            
+            const sistemas = [
+                { key: 'mf', name: 'MF - Poliuretano Cementicio', desc: 'Espesores: 4mm, 5mm, 6mm' },
+                { key: 'ud200', name: 'UD200 - Poliuretano Cementicio', desc: 'Espesores: 6mm a 12mm' }
+            ];
+            
+            sistemas.forEach(sistema => {
+                const label = document.createElement('label');
+                label.className = 'radio-option';
+                label.innerHTML = `
+                    <input type="radio" name="ucreteApp" value="${sistema.key}" onchange="updateUcreteParams('${sistema.key}')">
+                    <div class="radio-text">
+                        <strong>${sistema.name}</strong>
+                        <small>${sistema.desc}</small>
+                    </div>
+                `;
+                container.appendChild(label);
+            });
+            
+            const separator = document.createElement('div');
+            separator.style.cssText = 'height: 1px; background: #e0e0e0; margin: 15px 0;';
+            container.appendChild(separator);
+            
+            const aplicaciones = [
+                { key: 'curvaSanitaria', name: 'Curva Sanitaria', desc: 'Rendimiento: 40 metros lineales' },
+                { key: 'guarniciones', name: 'Guarniciones', desc: 'Rendimiento: 12 m²' },
+                { key: 'tc', name: 'TC (Top Coat)', desc: 'Rendimiento: 10 m² a 1mm' },
+                { key: 'mortero', name: 'Mortero', desc: 'Rendimiento: 2 m² a 5mm' }
+            ];
+            
+            aplicaciones.forEach(app => {
+                const label = document.createElement('label');
+                label.className = 'radio-option';
+                label.innerHTML = `
+                    <input type="radio" name="ucreteApp" value="${app.key}" onchange="updateUcreteParams('${app.key}')">
+                    <div class="radio-text">
+                        <strong>${app.name}</strong>
+                        <small>${app.desc}</small>
+                    </div>
+                `;
+                container.appendChild(label);
+            });
+            
+            document.querySelector('input[name="ucreteApp"]').checked = true;
+            updateUcreteParams('mf');
+        }
+
+        function updateUcreteParams(key) {
+            const prod = products.ucrete[key];
+            const container = document.getElementById('ucreteParams');
+            
+            let html = `<h3>📊 Parámetros</h3>`;
+            
+            if (key === 'mf' || key === 'ud200') {
+                html += `<div class="form-group">
+                    <label>Espesor</label>
+                    <select id="ucreteEspesor" onchange="updateUcreteValue('${key}')">`;
+                    
+                    Object.entries(prod.espesores).forEach(([espesorKey, espesorData]) => {
+                        html += `<option value="${espesorKey}">${espesorData.label} - ${espesorData.min}-${espesorData.max} kg/m²</option>`;
+                    });
+                    
+                    html += `</select>
+                </div>`;
+                html += `<div class="form-group">
+                    <label>Área (m²)</label>
+                    <input type="number" id="ucreteValue" placeholder="Ej: 100" min="0" step="0.1">
+                </div>`;
+            } else {
+                html += `<div class="form-group">
+                    <label>Cantidad (${prod.unit})</label>
+                    <input type="number" id="ucreteValue" placeholder="Ej: ${prod.rendimiento}" min="0" step="0.1">
+                </div>`;
+                
+                if (prod.espesor) {
+                    html += `<div class="form-group">
+                        <label>Espesor: ${prod.espesor}</label>
+                        <p style="font-size: 0.85em; color: #718096;">Predeterminado</p>
+                    </div>`;
+                }
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function calculateUcrete() {
+            const appKey = document.querySelector('input[name="ucreteApp"]:checked').value;
+            const prod = products.ucrete[appKey];
+            const value = parseFloat(document.getElementById('ucreteValue').value);
+            
+            if (!value || value <= 0) {
+                alert('Ingresa un valor válido');
+                return;
+            }
+            
+            let html = `<div class="results-title">✅ Resultados</div>`;
+            
+            if (appKey === 'mf' || appKey === 'ud200') {
+                const espesorKey = document.getElementById('ucreteEspesor').value;
+                const espesorData = prod.espesores[espesorKey];
+                const rendimientoPromedio = (espesorData.min + espesorData.max) / 2;
+                const materialNecesario = value * rendimientoPromedio;
+                const kitsNecesarios = Math.ceil(materialNecesario / prod.pesoKit);
+                const materialDisponible = kitsNecesarios * prod.pesoKit;
+                const merma = (materialDisponible - materialNecesario).toFixed(2);
+                const porcentajeMerma = ((merma / materialDisponible) * 100).toFixed(1);
+                
+                html += `<div class="result-grid">
+                    <div class="result-card" style="border-left: 4px solid #48bb78;">
+                        <div class="result-label">KITS A COMPRAR</div>
+                        <div class="result-value" style="color: #48bb78;">${kitsNecesarios}</div>
+                        <div class="result-unit">${kitsNecesarios} × ${prod.pesoKit} kg</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Área Total</div>
+                        <div class="result-value">${value}</div>
+                        <div class="result-unit">m²</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Espesor</div>
+                        <div class="result-value">${espesorData.label}</div>
+                        <div class="result-unit">${espesorData.min}-${espesorData.max} kg/m²</div>
+                    </div>
+                </div>`;
+                
+                html += `<div class="components-table"><h4>📊 Desglose de Material</h4>`;
+                html += `<div class="comp-row">
+                    <span>Material Necesario (Promedio)</span>
+                    <strong>${materialNecesario.toFixed(2)} kg</strong>
+                </div>`;
+                html += `<div class="comp-row" style="background: rgba(72, 187, 120, 0.1); border-top: 2px solid #48bb78; margin-top: 10px; padding-top: 15px;">
+                    <span style="font-weight: bold;">Material Disponible (${kitsNecesarios} kits)</span>
+                    <strong style="color: #48bb78; font-size: 1.1em;">${materialDisponible.toFixed(2)} kg</strong>
+                </div>`;
+                html += `</div>`;
+                
+                html += `<div class="components-table" style="background: rgba(255, 107, 53, 0.1); border-left: 4px solid #ff6b35;"><h4 style="color: #ff6b35;">⚠️ Merma (Sobrante)</h4>`;
+                html += `<div class="comp-row">
+                    <span>Material Sobrante</span>
+                    <strong style="color: #ff6b35;">${merma} kg (${porcentajeMerma}%)</strong>
+                </div>`;
+                html += `<div class="comp-row" style="font-size: 0.9em; opacity: 0.8;">
+                    <span>Nota: Este material se considera merma normal de aplicación y manejo</span>
+                </div>`;
+                html += `</div>`;
+                
+                html += `<div class="components-table"><h4>🔧 Composición por Kit</h4>`;
+                prod.componentes.forEach(comp => {
+                    const cantidadTotal = (comp.peso * kitsNecesarios).toFixed(2);
+                    html += `<div class="comp-row">
+                        <span>${comp.nombre}</span>
+                        <strong>${comp.peso} kg/kit → ${cantidadTotal} kg</strong>
+                    </div>`;
+                });
+                html += `<div class="comp-row total">
+                    <span>TOTAL DISPONIBLE</span>
+                    <strong>${materialDisponible.toFixed(2)} kg</strong>
+                </div></div>`;
+            } else {
+                const unidades = Math.ceil(value / prod.rendimiento);
+                const capacidadDisponible = unidades * prod.rendimiento;
+                const mermaApp = (capacidadDisponible - value).toFixed(2);
+                const porcentajeMermaApp = ((mermaApp / capacidadDisponible) * 100).toFixed(1);
+                
+                html += `<div class="result-grid">
+                    <div class="result-card" style="border-left: 4px solid #48bb78;">
+                        <div class="result-label">RECETAS A COMPRAR</div>
+                        <div class="result-value" style="color: #48bb78;">${unidades}</div>
+                        <div class="result-unit">${unidades} receta(s)</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Necesidad</div>
+                        <div class="result-value">${value}</div>
+                        <div class="result-unit">${prod.unit}</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Capacidad Total</div>
+                        <div class="result-value">${capacidadDisponible}</div>
+                        <div class="result-unit">${prod.unit}</div>
+                    </div>
+                </div>`;
+                
+                html += `<div class="components-table"><h4>📊 Desglose de Material</h4>`;
+                html += `<div class="comp-row">
+                    <span>Necesidad Real</span>
+                    <strong>${value} ${prod.unit}</strong>
+                </div>`;
+                html += `<div class="comp-row" style="background: rgba(72, 187, 120, 0.1); border-top: 2px solid #48bb78; margin-top: 10px; padding-top: 15px;">
+                    <span style="font-weight: bold;">Capacidad Disponible (${unidades} receta/s)</span>
+                    <strong style="color: #48bb78; font-size: 1.1em;">${capacidadDisponible} ${prod.unit}</strong>
+                </div>`;
+                html += `</div>`;
+                
+                html += `<div class="components-table" style="background: rgba(255, 107, 53, 0.1); border-left: 4px solid #ff6b35;"><h4 style="color: #ff6b35;">⚠️ Merma (Sobrante)</h4>`;
+                html += `<div class="comp-row">
+                    <span>Material Sobrante</span>
+                    <strong style="color: #ff6b35;">${mermaApp} ${prod.unit} (${porcentajeMermaApp}%)</strong>
+                </div>`;
+                html += `<div class="comp-row" style="font-size: 0.9em; opacity: 0.8;">
+                    <span>Nota: Este material es excedente normal al comprar en recetas completas</span>
+                </div>`;
+                html += `</div>`;
+                
+                html += `<div class="components-table"><h4>🔧 Componentes por Receta a Comprar</h4>`;
+                prod.componentes.forEach(comp => {
+                    const tipo = comp.kg ? 'kg' : 'litros';
+                    const cantidadPorReceta = comp.kg || comp.litros;
+                    const cantidadTotal = (cantidadPorReceta * unidades).toFixed(2);
+                    html += `<div class="comp-row">
+                        <span>${comp.name}</span>
+                        <strong>${cantidadPorReceta} ${tipo}/receta → ${cantidadTotal} ${tipo}</strong>
+                    </div>`;
+                });
+                html += `<div class="comp-row total">
+                    <span>TOTAL A COMPRAR</span>
+                    <strong>${(unidades * prod.total).toFixed(2)} kg</strong>
+                </div></div>`;
+            }
+            
+            document.getElementById('ucrete-results').innerHTML = html;
+            document.getElementById('ucrete-results').classList.add('active');
+        }
+
+        function clearUcrete() {
+            document.getElementById('ucreteValue').value = '';
+            document.getElementById('ucrete-results').classList.remove('active');
+        }
+
+        function downloadUcrete() {
+            const appKey = document.querySelector('input[name="ucreteApp"]:checked').value;
+            const value = document.getElementById('ucreteValue').value;
+            const prod = products.ucrete[appKey];
+            
+            let content = `REPORTE - AINSA RECUBRIMIENTOS\nCalculadora Sika Ucrete\n${'='.repeat(50)}\n\n`;
+            content += `APLICACIÓN: ${prod.name}\nCANTIDAD: ${value} ${prod.unit}\n`;
+            content += `\nFecha: ${new Date().toLocaleDateString('es-ES')}\n`;
+            
+            download(content, `ainsa-ucrete-${appKey}.txt`);
+        }
+
+        function initEpoxyProducts() {
+            const container = document.getElementById('epoxyProducts');
+            container.innerHTML = '';
+            
+            const opciones = [
+                { key: 'resina331', name: 'Resina Epóxica 331', desc: 'Relación 3:1' },
+                { key: 'resina631', name: 'Resina Novolac 631', desc: 'Relación 2:1' },
+                { key: 'sikafloor151', name: 'Sikafloor 151', desc: 'Relación 85:15' },
+                { key: 'multipropósito', name: 'Epóxico Multipropósito', desc: 'Relación 2:1' }
+            ];
+            
+            opciones.forEach(opcion => {
+                const label = document.createElement('label');
+                label.className = 'radio-option';
+                label.innerHTML = `
+                    <input type="radio" name="epoxyProduct" value="${opcion.key}">
+                    <div class="radio-text">
+                        <strong>${opcion.name}</strong>
+                        <small>${opcion.desc}</small>
+                    </div>
+                `;
+                container.appendChild(label);
+            });
+            
+            document.querySelector('input[name="epoxyProduct"]').checked = true;
+        }
+
+        function initLayers() {
+            const container = document.getElementById('layersContainer');
+            container.innerHTML = '';
+            addLayer();
+        }
+
+        function addLayer() {
+            const container = document.getElementById('layersContainer');
+            const layerNum = container.children.length + 1;
+            
+            const div = document.createElement('div');
+            div.className = 'layer-item';
+            div.innerHTML = `
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9em;">Capa ${layerNum}</label>
+                    <input type="number" placeholder="Mils" min="0" step="1" class="layer-mils">
+                </div>
+                <button type="button" class="remove-layer" onclick="this.parentElement.remove()">Eliminar</button>
+            `;
+            container.appendChild(div);
+        }
+
+        function calculateEpoxy() {
+            const product = document.querySelector('input[name="epoxyProduct"]:checked').value;
+            const area = parseFloat(document.getElementById('epoxyArea').value);
+            
+            if (!area || area <= 0) {
+                alert('Ingresa un área válida');
+                return;
+            }
+            
+            const layers = [];
+            document.querySelectorAll('.layer-mils').forEach((input, idx) => {
+                const mils = parseFloat(input.value) || 0;
+                if (mils > 0) layers.push({ num: idx + 1, mils: mils });
+            });
+            
+            if (layers.length === 0) {
+                alert('Agrega al menos una capa');
+                return;
+            }
+            
+            const prod = products.epoxy[product];
+            const totalMils = layers.reduce((sum, l) => sum + l.mils, 0);
+            
+            // FÓRMULA CORRECTA: 1L = 4m² a 10 mils → 0.025 L/m²/mil
+            const litrosTotalesNum = area * totalMils * 0.025;
+            const litrosTotales = litrosTotalesNum.toFixed(2);
+            
+            let relacionMezcla = '';
+            let resinaTotal = 0, catalizadorTotal = 0;
+            
+            if (product === 'resina331') {
+                relacionMezcla = '3:1 (3 partes resina, 1 parte catalizador)';
+                resinaTotal = (litrosTotalesNum * 3 / 4).toFixed(2);
+                catalizadorTotal = (litrosTotalesNum * 1 / 4).toFixed(2);
+            } else if (product === 'resina631' || product === 'multipropósito') {
+                relacionMezcla = '2:1 (2 partes resina, 1 parte catalizador)';
+                resinaTotal = (litrosTotalesNum * 2 / 3).toFixed(2);
+                catalizadorTotal = (litrosTotalesNum * 1 / 3).toFixed(2);
+            } else if (product === 'sikafloor151') {
+                relacionMezcla = '85:15 en peso';
+            }
+            
+            let html = `<div class="results-title">✅ Resultados - ${prod.name}</div>`;
+            html += `<div class="result-grid">
+                <div class="result-card">
+                    <div class="result-label">Área Total</div>
+                    <div class="result-value">${area}</div>
+                    <div class="result-unit">m²</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Total Mils</div>
+                    <div class="result-value">${totalMils}</div>
+                    <div class="result-unit">mils</div>
+                </div>
+                <div class="result-card" style="border-left: 4px solid #48bb78;">
+                    <div class="result-label">Litros Totales</div>
+                    <div class="result-value" style="color: #48bb78;">${litrosTotales}</div>
+                    <div class="result-unit">litros</div>
+                </div>
+            </div>`;
+            
+            html += `<div class="components-table"><h4>⚗️ Relación de Mezcla</h4>`;
+            html += `<div class="comp-row">
+                <span>Proporción</span>
+                <strong>${relacionMezcla}</strong>
+            </div>`;
+            
+            if (resinaTotal > 0) {
+                html += `<div class="comp-row">
+                    <span>Resina Base</span>
+                    <strong>${resinaTotal} litros</strong>
+                </div>`;
+                html += `<div class="comp-row">
+                    <span>Catalizador</span>
+                    <strong>${catalizadorTotal} litros</strong>
+                </div>`;
+                html += `<div class="comp-row total">
+                    <span>TOTAL MEZCLA</span>
+                    <strong>${litrosTotales} litros</strong>
+                </div>`;
+            }
+            html += `</div>`;
+            
+            html += `<div class="components-table"><h4>🎯 Distribución por Capa</h4>`;
+            let sumaVerificacion = 0;
+            
+            layers.forEach(layer => {
+                const litrosLayerNum = area * layer.mils * 0.025;
+                const litrosLayer = litrosLayerNum.toFixed(2);
+                sumaVerificacion += litrosLayerNum;
+                
+                let resinaLayer = '', catalizadorLayer = '';
+                
+                if (product === 'resina331') {
+                    resinaLayer = (litrosLayerNum * 3 / 4).toFixed(2);
+                    catalizadorLayer = (litrosLayerNum * 1 / 4).toFixed(2);
+                } else if (product === 'resina631' || product === 'multipropósito') {
+                    resinaLayer = (litrosLayerNum * 2 / 3).toFixed(2);
+                    catalizadorLayer = (litrosLayerNum * 1 / 3).toFixed(2);
+                }
+                
+                html += `<div class="comp-row" style="background: rgba(100, 200, 255, 0.05);">
+                    <span><strong>Capa ${layer.num}: ${layer.mils} mils</strong></span>
+                    <strong>${litrosLayer} L</strong>
+                </div>`;
+                
+                if (resinaLayer) {
+                    html += `<div class="comp-row" style="padding-left: 20px; opacity: 0.8; border-bottom: none;">
+                        <span style="font-size: 0.9em;">↳ Resina: ${resinaLayer}L | Catalizador: ${catalizadorLayer}L</span>
+                    </div>`;
+                }
+            });
+            
+            html += `<div class="comp-row total">
+                <span>TOTAL VERIFICACIÓN</span>
+                <strong>${sumaVerificacion.toFixed(2)} litros</strong>
+            </div>`;
+            
+            if (Math.abs(parseFloat(litrosTotales) - sumaVerificacion) < 0.01) {
+                html += `<div class="comp-row" style="background: rgba(72, 187, 120, 0.1); color: #48bb78; font-weight: bold; text-align: center;">
+                    ✅ Verificación correcta: La suma de capas = Total
+                </div>`;
+            }
+            html += `</div>`;
+            
+            document.getElementById('epoxy-results').innerHTML = html;
+            document.getElementById('epoxy-results').classList.add('active');
+        }
+
+        function clearEpoxy() {
+            document.getElementById('epoxyArea').value = '';
+            document.getElementById('epoxy-results').classList.remove('active');
+        }
+
+        function downloadEpoxy() {
+            const product = document.querySelector('input[name="epoxyProduct"]:checked').value;
+            const area = document.getElementById('epoxyArea').value;
+            
+            let content = `REPORTE - AINSA RECUBRIMIENTOS\nCalculadora Epóxica\n${'='.repeat(50)}\n\n`;
+            content += `ÁREA: ${area} m²\n`;
+            content += `\nFecha: ${new Date().toLocaleDateString('es-ES')}\n`;
+            
+            download(content, `ainsa-epoxy-${product}.txt`);
+        }
+
+        function download(content, filename) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
+            element.setAttribute('download', filename);
+            element.click();
+        }
+
+        // Inicializar
+        initUcreteApps();
+    </script>
+</body>
+</html>
